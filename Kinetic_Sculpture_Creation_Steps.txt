@@ -1,0 +1,63 @@
+College of Computing Education University of Mindanao
+In Partial Fulfillment of the Requirements in
+EMC 5/L (6451) – Computer Graphics Programming
+First Term, Second Semester S.Y. 2025 – 2026
+
+“Technical Breakdown: Creating the Cosmic Kinetic Sculpture”
+
+Presented by:
+Antigravity (AI Assistant)
+
+Presented to:
+[USER]
+
+INITIAL PLANNING AND CONCEPT
+
+The project objective was to design a high-performance 3D screensaver using JavaFX primitives. The "Cosmic Kinetic Sculpture" was conceived as a modular, procedurally generated 3D object that demonstrates complex transformations and rhythmic animation without external assets.
+
+STEP-BY-STEP CREATION PROCESS
+
+Step 1: Project Environment Setup
+- Initialized a Maven-based JavaFX project.
+- Configured module-info.java to include javafx.controls and javafx.graphics.
+- Removed boilerplate FXML components to prioritize programmatic UI construction.
+
+Step 2: Core Application Infrastructure (ScreensaverApp.java)
+- Set up the main Stage in full-screen mode.
+- Initialized a 3D Scene with SceneAntialiasing.BALANCED and a depth buffer enabled.
+- Positioned a PerspectiveCamera with a 45-degree Field of View (FOV) and defined clipping planes for spatial depth.
+- Implemented lighting:
+  - A PointLight at (500, -500, -1500) for sharp specular highlights.
+  - An AmbientLight (40, 40, 40) for base visibility and shadow avoidance.
+
+Step 3: Geometric Asset Generation (KineticSculpture.java)
+- Created a hierarchical Group structure to manage global and local transformations.
+- Procedurally generated over 30 individual 3D nodes:
+  - 1 Central Sphere (Core) with Midnight Blue PhongMaterial.
+  - 24 Box Fragments arranged in a circular ring, utilizing randomized HSB colors.
+  - 8 Pulsating Sphere Orbits with Hot Pink diffuse colors.
+  - 6 Cylinder Connectors providing structural visual coherence.
+
+Step 4: Implementing Animation Logic
+- Utilized the AnimationTimer class for stable per-frame updates based on nanosecond timestamps.
+- Applied Global Rotations: The entire sculpture rotates on its X, Y, and Z axes at varying speeds.
+- Applied Local Transformations:
+  - Fragment Wave Motion: Box fragments oscillate along the Z-axis using a sine wave function (Math.sin).
+  - Pulsation Effect: Orbiting spheres scale up and down dynamically (1.0x to 1.5x) based on time.
+  - Color Shifting: Sphere diffuse colors shift through the HSB spectrum in real-time.
+
+Step 5: Polish and Optimization
+- Fine-tuned PhongMaterial properties (SpecularPower, SpecularColor) to ensure technical accuracy in light reflection.
+- Verified smooth execution and continuous loop stability across frames.
+
+CHALLENGES & SOLUTIONS
+
+- Challenge: Synchronizing multiple transformation types on a single node.
+  Solution: Used a hierarchical scene graph where the parent group handles global rotation while child nodes handle local scaling and translation.
+
+- Challenge: Ensuring visual variety without external textures.
+  Solution: Leveraged procedural color generation using the HSB (Hue, Saturation, Brightness) model to create a wide, vibrant color palette programmatically.
+
+Final Output
+
+Developing the Cosmic Kinetic Sculpture demonstrated the power of programmatic asset creation. By calculating all geometric positions and transformation updates in real-time, the screensaver achieves a level of dynamism and flexibility that static models cannot match, fulfilling all technical and aesthetic requirements of the graphics programming assignment.
